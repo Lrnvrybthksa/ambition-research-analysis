@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ambition: What It Is, Its Forms, and a Quiz</title>
+<meta name="claude:search" content="An explainer on the psychology of ambition and its different forms, with charts from published research. Includes an explanation of each facet with tips to raise each one, a deep dive on mastery motivation and flow, a comparison of mastery and status motives, profiles of people driven by mastery more than status, a guide to finishing and polishing work, and a 30-question self-quiz that scores drive, status, mastery, contribution and balance, then assigns one of nine ambition archetypes with strengths, weaknesses and tips. Similar to a personality test or self-assessment.">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f7f6f3;
+  --surface-1: #ffffff;
+  --surface-2: #f0eee9;
+  --border: #e2dfd8;
+  --text-primary: #191919;
+  --text-secondary: #5f5f5f;
+  --grid: #e6e6e6;
+  --accent: #257de0;
+  --s1: #257de0; /* drive */
+  --s2: #f47230; /* status */
+  --s3: #00b894; /* mastery */
+  --s4: #f2a600; /* contribution */
+  --s5: #ee7fac; /* balance */
+  --good: #0a8a2a;
+  --warn: #b25b00;
+  --zone: #eef4fc;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --bg: #121212;
+    --surface-1: #1c1c1c;
+    --surface-2: #262626;
+    --border: #333;
+    --text-primary: #efefef;
+    --text-secondary: #a3a3a3;
+    --grid: #333;
+    --accent: #338ced;
+    --s1: #338ced;
+    --s2: #e76624;
+    --s3: #00a888;
+    --s4: #d28e05;
+    --s5: #e24d8b;
+    --good: #3fbf5f;
+    --warn: #f0a040;
+    --zone: #1e2836;
+  }
+}
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #121212;
+    --surface-1: #1c1c1c;
+    --surface-2: #262626;
+    --border: #333;
+    --text-primary: #efefef;
+    --text-secondary: #a3a3a3;
+    --grid: #333;
+    --accent: #338ced;
+    --s1: #338ced;
+    --s2: #e76624;
+    --s3: #00a888;
+    --s4: #d28e05;
+    --s5: #e24d8b;
+    --good: #3fbf5f;
+    --warn: #f0a040;
+    --zone: #1e2836;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text-primary);
+  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+header.hero {
+  padding: 56px 20px 40px; text-align: center;
+  background: linear-gradient(160deg, var(--surface-1), var(--surface-2));
+  border-bottom: 1px solid var(--border);
+}
+header.hero h1 { font-size: clamp(28px, 5vw, 44px); margin: 0 0 10px; letter-spacing: -0.02em; }
+header.hero p { max-width: 640px; margin: 0 auto; color: var(--text-secondary); font-size: 18px; }
+nav.toc { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 22px; }
+nav.toc a {
+  text-decoration: none; color: var(--text-primary); background: var(--surface-1);
+  border: 1px solid var(--border); padding: 6px 14px; border-radius: 999px; font-size: 14px;
+}
+nav.toc a:hover { border-color: var(--accent); }
+main { max-width: 920px; margin: 0 auto; padding: 24px 20px 80px; }
+section { margin: 48px 0; }
+h2 { font-size: 28px; letter-spacing: -0.01em; margin: 0 0 8px; }
+h3 { font-size: 19px; margin: 28px 0 8px; }
+.lead { font-size: 18px; color: var(--text-secondary); margin-top: 0; }
+.card {
+  background: var(--surface-1); border: 1px solid var(--border); border-radius: 14px;
+  padding: 22px; margin: 18px 0;
+}
+.note { font-size: 13px; color: var(--text-secondary); }
+a { color: var(--accent); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 680px) { .grid2 { grid-template-columns: 1fr; } }
+
+/* forms of ambition */
+.forms { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 680px) { .forms { grid-template-columns: 1fr; } }
+.forms .col h4 { margin: 0 0 4px; font-size: 16px; }
+.forms .col p { margin: 0 0 12px; font-size: 14px; color: var(--text-secondary); }
+.chip {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 9px 12px; border-radius: 10px; margin: 6px 0; background: var(--surface-2);
+  border-left: 4px solid var(--border); font-size: 15px;
+}
+.chip .tag { font-size: 12px; font-weight: 600; white-space: nowrap; }
+.chip.pos { border-left-color: var(--good); }
+.chip.pos .tag { color: var(--good); }
+.chip.neu { border-left-color: var(--text-secondary); }
+.chip.neu .tag { color: var(--text-secondary); }
+
+/* bar charts */
+.bars { margin-top: 10px; }
+.bar-row { display: grid; grid-template-columns: 170px 1fr 48px; align-items: center; gap: 10px; margin: 10px 0; position: relative; }
+.bar-label { font-size: 14px; }
+.bar-track { height: 18px; position: relative; background: linear-gradient(to right, var(--grid) 1px, transparent 1px) 0 0 / 25% 100%; border-left: 1px solid var(--text-secondary); }
+.bar-fill { height: 100%; border-radius: 0 4px 4px 0; transition: width .6s ease; }
+.bar-val { font-size: 14px; font-variant-numeric: tabular-nums; color: var(--text-primary); }
+.bar-row:hover .bar-fill { filter: brightness(1.1); }
+.axis { display: grid; grid-template-columns: 170px 1fr 48px; gap: 10px; font-size: 11px; color: var(--text-secondary); }
+.axis .ticks { display: flex; justify-content: space-between; }
+@media (max-width: 560px) { .bar-row, .axis { grid-template-columns: 110px 1fr 40px; } .bar-label { font-size: 13px; } }
+
+.tooltip {
+  position: fixed; pointer-events: none; z-index: 50; background: var(--text-primary); color: var(--surface-1);
+  padding: 6px 10px; border-radius: 8px; font-size: 13px; max-width: 260px; opacity: 0; transition: opacity .12s;
+}
+
+table.summary { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.summary th, table.summary td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+table.summary th { font-size: 13px; color: var(--text-secondary); font-weight: 600; }
+.eff { font-weight: 600; }
+.eff.up { color: var(--good); }
+.eff.flat { color: var(--text-secondary); }
+
+/* quiz */
+.progress { height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin: 10px 0 4px; }
+.progress div { height: 100%; width: 0; background: var(--accent); transition: width .3s; }
+.q { padding: 16px 0; border-bottom: 1px solid var(--border); }
+.q:last-child { border-bottom: 0; }
+.q-text { font-weight: 500; margin-bottom: 10px; }
+.q-num { color: var(--text-secondary); font-variant-numeric: tabular-nums; margin-right: 6px; }
+.scale { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.scale label {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer;
+  padding: 8px 4px; border-radius: 10px; border: 1px solid var(--border); font-size: 12px; text-align: center;
+  color: var(--text-secondary); background: var(--surface-1); user-select: none;
+}
+.scale input { position: absolute; opacity: 0; pointer-events: none; }
+.scale label .dot { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--text-secondary); }
+.scale input:checked + label { border-color: var(--accent); color: var(--text-primary); background: var(--zone); }
+.scale input:checked + label .dot { background: var(--accent); border-color: var(--accent); }
+.scale input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
+.quiz-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; gap: 10px; }
+button {
+  font: inherit; font-weight: 600; padding: 10px 20px; border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface-1); color: var(--text-primary); cursor: pointer;
+}
+button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+button:disabled { opacity: .45; cursor: not-allowed; }
+.hint { font-size: 13px; color: var(--text-secondary); }
+
+/* results */
+#results { display: none; }
+.arch-hero { text-align: center; padding: 28px 18px; }
+.arch-hero .kicker { text-transform: uppercase; letter-spacing: .12em; font-size: 12px; color: var(--text-secondary); }
+.arch-hero h3 { font-size: 34px; margin: 6px 0; }
+.arch-hero .tagline { font-size: 18px; color: var(--text-secondary); margin: 0; }
+.lists { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 680px) { .lists { grid-template-columns: 1fr; } }
+.lists .card { margin: 0; }
+.lists h4 { margin: 0 0 8px; font-size: 16px; }
+.lists ul { margin: 0; padding-left: 20px; }
+.lists li { margin: 5px 0; }
+.flag { border-left: 4px solid var(--warn); }
+.flag.ok { border-left-color: var(--good); }
+svg text { fill: var(--text-primary); font-family: inherit; }
+svg .muted { fill: var(--text-secondary); }
+
+/* gallery */
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 14px; }
+.gallery .card { margin: 0; cursor: pointer; transition: border-color .15s; }
+.gallery .card:hover { border-color: var(--accent); }
+.gallery h4 { margin: 0 0 2px; font-size: 18px; }
+.gallery .where { font-size: 12px; color: var(--text-secondary); margin-bottom: 8px; }
+.gallery p { margin: 0; font-size: 14px; color: var(--text-secondary); }
+details.more { margin-top: 10px; }
+details.more summary { cursor: pointer; color: var(--accent); font-size: 14px; }
+details.more h5 { margin: 12px 0 4px; font-size: 14px; }
+details.more ul { margin: 0; padding-left: 18px; font-size: 14px; }
+
+/* facets */
+.facet { border-left: 6px solid var(--c); }
+.facet h3 { margin: 0 0 2px; }
+.facet .what { color: var(--text-secondary); margin: 0 0 12px; }
+.facet .hl { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+@media (max-width: 680px) { .facet .hl { grid-template-columns: 1fr; } }
+.facet .hl div { background: var(--surface-2); border-radius: 10px; padding: 12px 14px; font-size: 15px; }
+.facet .hl strong { display: block; margin-bottom: 4px; }
+.facet .research { font-size: 14px; color: var(--text-secondary); margin: 0; }
+.deep { border: 2px solid var(--s3); }
+.deep h4 { margin: 22px 0 6px; font-size: 17px; }
+.deep h4:first-of-type { margin-top: 8px; }
+.compare { width: 100%; border-collapse: collapse; font-size: 15px; margin: 8px 0; }
+.compare th, .compare td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.compare th { font-size: 13px; color: var(--text-secondary); }
+.flowmap { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; margin: 10px 0; text-align: center; font-size: 14px; }
+.flowmap div { padding: 14px 8px; border-radius: 10px; background: var(--surface-2); }
+.flowmap .on { background: var(--s3); color: #fff; font-weight: 600; }
+
+
+
+.raise { margin: 12px 0; }
+.raise strong { display: block; margin-bottom: 4px; }
+.raise ul { margin: 0 0 4px; padding-left: 20px; font-size: 15px; }
+.raise li { margin: 5px 0; }
+.finish { border: 2px solid var(--s1); }
+.finish h4 { margin: 22px 0 6px; font-size: 17px; }
+.phases { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6px; margin: 12px 0 4px; font-size: 14px; }
+.phases > div { padding: 12px 10px; border-radius: 10px; background: var(--surface-2); }
+.phases b { display: block; font-size: 15px; margin-bottom: 4px; }
+.phases .meter { height: 8px; border-radius: 4px; background: var(--grid); margin-top: 8px; overflow: hidden; }
+.phases .meter i { display: block; height: 100%; background: var(--s1); }
+.steps { padding-left: 22px; }
+.steps li { margin: 8px 0; }
+
+/* parts, bar, contents */
+.bar {
+  position: sticky; top: 0; z-index: 30; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+  padding: 10px 16px; background: var(--bg); border-bottom: 1px solid var(--border); justify-content: safe center;
+}
+.bar::-webkit-scrollbar { display: none; }
+.bar a {
+  flex: none; text-decoration: none; color: var(--text-primary); background: var(--surface-1);
+  border: 1px solid var(--border); padding: 8px 16px; border-radius: 999px; font-size: 15px; min-height: 40px;
+  display: flex; align-items: center;
+}
+.bar a.active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+html { scroll-padding-top: 70px; }
+.part { margin: 72px 0 -16px; padding-top: 18px; border-top: 3px solid var(--text-primary); }
+.part span { font-size: 14px; font-weight: 700; color: var(--accent); }
+.contents-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 4px 20px; }
+@media (max-width: 560px) { .contents-grid { grid-template-columns: 1fr; } }
+.contents a { display: block; padding: 6px 0 6px 12px; color: var(--text-primary); text-decoration: none; font-size: 15px; border-left: 2px solid var(--border); }
+.contents a.ct { padding-left: 0; border: 0; font-weight: 700; margin-top: 10px; color: var(--accent); }
+.contents a:hover { color: var(--accent); }
+.legend { display: flex; gap: 16px; font-size: 13px; color: var(--text-secondary); margin: 6px 0; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; }
+.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 14px; margin: 18px 0; }
+.person { margin: 0; }
+.person .field { font-size: 13px; font-weight: 600; color: var(--s3); }
+.person h3 { margin: 2px 0 8px; font-size: 19px; }
+.person h3 a { color: var(--text-primary); }
+.person p { font-size: 15px; margin: 0 0 8px; }
+.person .said { font-style: italic; color: var(--text-secondary); margin: 0; }
+.bar-row.pair { margin: 4px 0; }
+.pair-gap { height: 10px; }
+
+/* tabs */
+.tabs { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; margin: 4px 0 8px; }
+@media (min-width: 760px) { .tabs { grid-template-columns: repeat(6, minmax(0,1fr)); } }
+.tabs button { min-height: 48px; padding: 8px 6px; font-size: 15px; border-radius: 12px; touch-action: manipulation; }
+.tabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.tabs.bottom { margin-top: 48px; }
+.tabs.bottom::before { content: "Go to another part"; grid-column: 1 / -1; font-size: 13px; color: var(--text-secondary); }
+.view { display: none; }
+.view.on { display: block; }
+.view .part:first-child { margin-top: 28px; }
+.next-part { margin-top: 32px; text-align: center; }
+.arch-people { margin: 10px 0 0; padding: 0; list-style: none; }
+.arch-people li { margin: 8px 0; font-size: 14px; }
+.arch-people a { font-weight: 600; }
+
+.bands { margin: 12px 0; display: grid; gap: 8px; }
+.band { display: grid; grid-template-columns: 92px minmax(0,1fr); gap: 12px; background: var(--surface-2); border-radius: 10px; padding: 12px 14px; font-size: 15px; }
+.band b { display: block; }
+.band small { display: block; color: var(--text-secondary); font-size: 13px; }
+.band.you { outline: 2px solid var(--accent); }
+.band .yt { display: block; margin-top: 4px; font-size: 12px; font-weight: 700; color: var(--accent); }
+@media (max-width: 420px) { .band { grid-template-columns: 1fr; gap: 2px; } }
+.yourbands { display: grid; gap: 10px; margin-top: 8px; }
+.yourbands .band { grid-template-columns: minmax(0,1fr); }
+.yourbands h5 { margin: 0 0 2px; font-size: 15px; }
+footer { text-align: center; color: var(--text-secondary); font-size: 13px; padding: 30px 20px 50px; }
+</style>
+</head>
+<body>
+
+
+
+<header class="hero">
+  <h1>Ambition Comes in More Than One Shape</h1>
+  <p>What psychology research says about ambition, the different forms it takes, and a 30-question quiz to find your own ambition archetype.</p>
+</header>
+
+
+<main>
+<nav class="tabs" id="tabs-top" aria-label="Page parts"></nav>
+<div class="view" id="view-basics" data-view="basics">
+<div class="part" id="part-basics"><span>Understanding ambition</span></div>
+<section id="what">
+  <h2>What researchers mean by ambition</h2>
+  <p class="lead">The most cited definition calls ambition "the persistent and generalized striving for success, attainment, and accomplishment." It is a fairly stable trait, not a single goal like a salary target.</p>
+  <div class="card">
+    <ul>
+      <li><strong>It is not one Big Five trait.</strong> Ambition draws on high extraversion, high conscientiousness and low neuroticism, plus competitiveness and status-seeking.</li>
+      <li><strong>It is about getting ahead, not getting along.</strong> Researchers separate the drive for status from the drive to be liked.</li>
+      <li><strong>Most tests measure the conventional form.</strong> Typical items read "I am ambitious," "I strive for success" and "I have challenging goals," and many scales focus on promotion and pay.</li>
+    </ul>
+    <p style="margin-bottom:0">A low score on a standard ambition test mostly means a low drive for status, rank and outward achievement. It does not tell you whether you strive hard for growth, people or meaning.</p>
+  </div>
+
+  <h3>Ambition overlaps with related traits, but is not the same thing</h3>
+  <p class="note" style="margin-top:0">Correlation of a general ambition scale with three related traits (r, 0 to 1). Hirschi and Spurk, 2021, German samples.</p>
+  <div class="card">
+    <div class="bars" id="chart-corr"></div>
+    <div class="axis"><span></span><div class="ticks"><span>0</span><span>.25</span><span>.50</span><span>.75</span><span>1.0</span></div><span></span></div>
+  </div>
+</section>
+
+<section id="forms">
+  <h2>The different forms of ambition</h2>
+  <p class="lead">Self-determination research sorts life goals into two families. Both involve striving hard. They differ in what the striving is for, and only one family is reliably tied to wellbeing.</p>
+  <div class="card">
+    <div class="forms">
+      <div class="col">
+        <h4>Extrinsic ambition</h4>
+        <p>Aimed at outside rewards and other people's view of you. This is what most people picture as "ambitious."</p>
+        <div class="chip neu"><span>Wealth</span><span class="tag">No link, sometimes negative</span></div>
+        <div class="chip neu"><span>Status and image</span><span class="tag">No link, sometimes negative</span></div>
+        <div class="chip neu"><span>Power and influence</span><span class="tag">No link found</span></div>
+        <div class="chip neu"><span>Fitting in with expectations</span><span class="tag">No link found</span></div>
+      </div>
+      <div class="col">
+        <h4>Intrinsic ambition</h4>
+        <p>Aimed at growth, competence and connection. Quieter, but often just as demanding.</p>
+        <div class="chip pos"><span>Personal growth</span><span class="tag">Higher wellbeing</span></div>
+        <div class="chip pos"><span>Mastery</span><span class="tag">Higher wellbeing</span></div>
+        <div class="chip pos"><span>Self-expression</span><span class="tag">Higher wellbeing</span></div>
+        <div class="chip pos"><span>Relationships</span><span class="tag">Higher wellbeing</span></div>
+        <div class="chip pos"><span>Contribution to others</span><span class="tag">Higher wellbeing</span></div>
+        <div class="chip pos"><span>Health</span><span class="tag">Higher wellbeing</span></div>
+      </div>
+    </div>
+    <p class="note" style="margin-bottom:0">Link to wellbeing as reported by Martela, Bradshaw and Ryan (2019), building on Kasser and Ryan (1993, 1996).</p>
+  </div>
+
+  <h3>How you hold a goal matters too</h3>
+  <div class="grid2">
+    <div class="card" style="margin:0">
+      <h4 style="margin-top:0">Harmonious drive</h4>
+      <p style="margin-bottom:0">Freely chosen and in balance with the rest of life. Linked to better health, relationships, resilience, flow and performance.</p>
+    </div>
+    <div class="card" style="margin:0">
+      <h4 style="margin-top:0">Obsessive drive</h4>
+      <p style="margin-bottom:0">Feels like pressure pulling you. Can perform just as well, but comes with more rumination, negative feelings and risk of self-neglect.</p>
+    </div>
+  </div>
+  <p class="note">Vallerand's dualistic model of passion; a meta-analysis of 94 studies (Curran and colleagues, 2015).</p>
+</section>
+
+<section id="evidence">
+  <h2>What conventional ambition actually gets you</h2>
+  <p class="lead">It pays off in career terms, but barely moves happiness.</p>
+
+  <h3>A 70-year study of 717 people</h3>
+  <p class="note" style="margin-top:0">Judge and Kammeyer-Mueller, 2012, using the Terman life-cycle study of high-ability children followed for seven decades.</p>
+  <div class="card">
+    <table class="summary">
+      <thead><tr><th>Outcome</th><th>Effect of more ambition</th></tr></thead>
+      <tbody>
+        <tr><td>Education reached</td><td><span class="eff up">&#9650; Higher</span></td></tr>
+        <tr><td>Prestige of job</td><td><span class="eff up">&#9650; Higher</span></td></tr>
+        <tr><td>Income</td><td><span class="eff up">&#9650; Higher</span></td></tr>
+        <tr><td>Life satisfaction</td><td><span class="eff flat">&#9679; Very slightly higher</span></td></tr>
+        <tr><td>Lifespan</td><td><span class="eff flat">&#9679; Slightly shorter, not statistically significant</span></td></tr>
+      </tbody>
+    </table>
+    <p class="note" style="margin-bottom:0">Ambition itself was predicted by conscientiousness, extraversion, low neuroticism, mental ability, and how prestigious the parents' jobs were.</p>
+  </div>
+
+  <h3>Ambition predicts career outcomes, but only a little</h3>
+  <p class="note" style="margin-top:0">How much ambition predicted each outcome six months later (standardized effect, beta). 394 workers, Hirschi and Spurk, 2021. Values around .1 to .3 count as small.</p>
+  <div class="card">
+    <div class="bars" id="chart-career"></div>
+    <div class="axis"><span></span><div class="ticks"><span>0</span><span>.10</span><span>.20</span><span>.30</span><span>.40</span></div><span></span></div>
+  </div>
+</section>
+
+
+</div>
+<div class="view" id="view-facets" data-view="facets">
+<div class="part" id="part-facets"><span>The five facets</span></div>
+<section id="facets">
+  <h2>The five facets the quiz measures</h2>
+  <p class="lead">The quiz splits ambition into one question about intensity and four about direction and style. Each facet has six statements, scored 0 to 100. A high score is not better than a low one; each facet describes a different way of striving. Every facet uses the same three ranges: low (0 to 39), medium (40 to 64) and high (65 to 100), the same cutoffs the quiz uses to pick your archetype.</p>
+
+  <div class="card facet" id="facet-drive" style="--c: var(--s1)">
+    <h3>Drive</h3>
+    <p class="what">How hard and how long you push toward goals of any kind. This is closest to what standard ambition tests call "ambition."</p>
+    <div class="bands" data-f="drive"></div>
+    <div class="raise"><strong>How to raise your Drive</strong><ul><li>Shrink the first step until you can start it in under 10 minutes. Starting is the hardest part for low Drive.</li><li>Use if-then plans: "If it's Saturday at 10, then I open the project." A plan tied to a time and place does the pushing for you.</li><li>Track small wins. Seeing progress raises your belief that you can finish, and that belief fuels effort.</li><li>Tell someone your goal and when you'll check in with them.</li><li>Borrow energy: work alongside driven people, a class or a group making the same kind of thing.</li><li>Look after sleep, movement and mood. Drive drops fast when the basics slip, no matter how much you care.</li></ul></div>
+    <p class="research">Research link: Drive matches the "persistent and generalized striving" in Judge and Kammeyer-Mueller's definition. It draws on conscientiousness, extraversion and low neuroticism, and it can rise or fall with energy, confidence and life circumstances.</p>
+  </div>
+
+  <div class="card facet" id="facet-status" style="--c: var(--s2)">
+    <h3>Status</h3>
+    <p class="what">How much your goals point at money, rank, recognition, comparison with others and influence. This is the extrinsic, conventional form of ambition.</p>
+    <div class="bands" data-f="status"></div>
+    <div class="raise"><strong>How to raise your Status (if you want to)</strong><ul><li>You don't need a high Status score to live well. Raise it only when you want your work to earn money, opportunities or a platform.</li><li>Decide what kind of recognition you'd actually value: paid work, a show, a credential, a following.</li><li>Put finished work where people can see it, such as a portfolio, a gallery, a performance or an online post.</li><li>Learn what your field rewards and what the gatekeepers look for.</li><li>Ask someone respected in the field for honest feedback.</li><li>Set one measurable outward goal per year, like "sell 3 pieces" or "play 2 shows."</li></ul></div>
+    <p class="research">Research link: Status goals predict more education, prestige and income, but are unrelated to wellbeing and sometimes linked to lower wellbeing (Kasser and Ryan; Martela and colleagues, 2019).</p>
+  </div>
+
+  <div class="card facet" id="facet-mastery" style="--c: var(--s3)">
+    <h3>Mastery</h3>
+    <p class="what">How much your goals point at getting better: building skill, learning, doing quality work and growing as a person. You measure yourself against your past self, not against other people.</p>
+    <div class="bands" data-f="mastery"></div>
+    <div class="raise"><strong>How to raise your Mastery</strong><ul><li>Practice deliberately: spend most of your time on the part that is just beyond your skill, not the parts you already do well.</li><li>Keep a short practice log of what you worked on and what to try next time.</li><li>Get feedback from a teacher, a mentor or a community a step ahead of you.</li><li>Study masters: copy their work to learn it, take it apart, then make your own version.</li><li>Keep old work and compare it with new work every few months to see your growth.</li><li>Finish and polish, not just start. The final 20% is where a lot of skill gets built. See <a href="#finishing">Finishing and polishing</a>.</li></ul></div>
+    <p class="research">Research link: Mastery belongs with the intrinsic goals that are tied to higher wellbeing (Martela and colleagues, 2019). See <a href="#part-mastery">Mastery in depth</a>.</p>
+  </div>
+
+  <div class="card facet" id="facet-contribution" style="--c: var(--s4)">
+    <h3>Contribution</h3>
+    <p class="what">How much your goals point at other people: helping, deep relationships, community, faith or a cause, and leaving something lasting.</p>
+    <div class="bands" data-f="contribution"></div>
+    <div class="raise"><strong>How to raise your Contribution</strong><ul><li>Teach someone what you know. It helps them and deepens your own understanding.</li><li>Make something for a specific person, such as a gift, a song or a repair.</li><li>Join a group with a shared purpose, like a church team, a community project or a collaboration.</li><li>Do small acts on a regular rhythm instead of waiting for a big chance to help.</li><li>Ask the people closest to you what would actually help them.</li><li>Choose a cause you care about and give it a set amount of time each month.</li></ul></div>
+    <p class="research">Research link: Relationships and community contribution are among the intrinsic aspirations most consistently linked to wellbeing (Kasser and Ryan; Martela and colleagues, 2019).</p>
+  </div>
+
+  <div class="card facet" id="facet-balance" style="--c: var(--s5)">
+    <h3>Balance</h3>
+    <p class="what">Not what you strive for, but how it feels. It measures whether your drive is freely chosen and fits with the rest of your life, or feels like pressure. Three of its statements are reverse-scored.</p>
+    <div class="bands" data-f="balance"></div>
+    <div class="raise"><strong>How to raise your Balance</strong><ul><li>Schedule rest first, then fit goals around it.</li><li>Notice which goals feel like "have to" rather than "want to," and drop or reframe one.</li><li>Separate your worth from your output. A bad session is information, not a verdict on you.</li><li>Protect sleep, health and relationships from goal creep with a fixed stopping time.</li><li>Keep a "done list" at the end of the day instead of only a to-do list.</li><li>Have at least one hobby with no goals attached.</li></ul></div>
+    <p class="research">Research link: Vallerand's dualistic model of passion. Harmonious passion goes with better health, relationships and flow; obsessive passion with rumination and negative feelings, even when performance is similar.</p>
+  </div>
+
+</section>
+
+</div>
+<div class="view" id="view-mastery" data-view="mastery">
+<div class="part" id="part-mastery"><span>Mastery in depth</span></div>
+
+<section id="mastery-vs-status">
+  <h2>Mastery and status are different motives</h2>
+  <p class="lead">Everyday talk, and many quizzes, lump mastery and status together as "ambition." Research treats them as separate motives that often travel apart.</p>
+  <div class="card">
+    <h3>Two reasons for trying hard</h3>
+    <p>Achievement goal theory separates two reasons for trying hard. Mastery goals aim to improve and to beat your own past performance. Performance goals aim to look good and beat other people.</p>
+    <table class="compare">
+      <thead><tr><th></th><th>Mastery goal</th><th>Performance goal</th></tr></thead>
+      <tbody>
+        <tr><td>Question you ask</td><td>"Am I getting better?"</td><td>"Am I better than them?"</td></tr>
+        <tr><td>Mistakes mean</td><td>Information on what to practice</td><td>A threat to how you look</td></tr>
+        <tr><td>Success feels like</td><td>Progress and understanding</td><td>Winning and recognition</td></tr>
+        <tr><td>Quiz facet</td><td>Mastery</td><td>Status</td></tr>
+      </tbody>
+    </table>
+    <p>A meta-analysis of 98 papers and almost 34,000 people found that approaching tasks with mastery goals predicted better real-world performance (r = .14). The link was strongest at work (r = .27). Avoidance goals, focused on not failing or not looking bad, predicted worse performance (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3974764">Van Yperen, Blaga and Postmes, 2014</a>).</p>
+
+
+    <h3>They sit on opposite sides of the goal map</h3>
+    <p>When psychologists map life goals by how people rate them, the goals spread along one main line from intrinsic to extrinsic. Mastery lands on the intrinsic side, next to growth and self-expression. Power lands on the extrinsic side, next to money and image (<a href="https://www.frontiersin.org/articles/10.3389/fpsyg.2019.02174/full">Martela, Bradshaw and Ryan, 2019</a>).</p>
+    <p>The same study shows how tightly each pair of goals goes together. Status goals cluster with each other. Mastery is only loosely tied to power.</p>
+    <p class="note" style="margin:0 0 4px">How strongly people who rate one goal as important also rate the other (correlation r, 0 to 1), in the study's two samples.</p>
+    <div class="legend"><span><i style="background:var(--s1)"></i>Sample 1</span><span><i style="background:var(--s2)"></i>Sample 2</span></div>
+    <div class="bars" id="chart-pairs"></div>
+    <div class="axis"><span></span><div class="ticks"><span>0</span><span>.25</span><span>.50</span><span>.75</span><span>1.0</span></div><span></span></div>
+    <p class="note">Power and money go together strongly. Mastery and money go together moderately, often because skill can lead to income. Mastery and power barely go together at all.</p>
+
+    <h3>They lead to different places</h3>
+    <table class="compare">
+      <thead><tr><th></th><th>Mastery</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Wellbeing</td><td>Linked to higher wellbeing</td><td>No link, sometimes lower wellbeing</td></tr>
+        <tr><td>Real-world performance</td><td>Small boost (r = .14)</td><td>Smaller boost when aiming to beat others (r = .10)</td></tr>
+        <tr><td>Career rewards</td><td>Indirect, through skill</td><td>More direct: income, rank, prestige</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Wellbeing: Martela and colleagues (2019). Performance: Van Yperen and colleagues (2014). Career rewards: Judge and Kammeyer-Mueller (2012).</p>
+
+    <h3>Why a combined score can mislead</h3>
+    <p>Some popular quizzes, like the Tai Lopez quiz, report mastery and status as one combined score. Standard ambition scales lean the same way: researchers describe ambition as "getting ahead," which centers on status and competition (<a href="https://www.ndsu.edu/fileadmin/psychology/Colloquium_Readings/Jones_et_al_2017.pdf">Jones, Sherman and Hogan, 2017</a>).</p>
+    <p>When two separate motives are merged, a person strong in one and weak in the other lands somewhere in the middle or below. The number describes neither motive. In this example profile, a strong pull toward mastery and a weak pull toward status average out to an unremarkable score.</p>
+    <div class="bars" id="chart-combined"></div>
+    <div class="axis"><span></span><div class="ticks"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div><span></span></div>
+    <p class="note" style="margin-bottom:0">Example profile on this page's 0 to 100 scale. Other quizzes weight their items differently, so their combined scores can land even lower.</p>
+  </div>
+</section>
+
+<section id="mastery-deep">
+  <div class="card deep" id="mastery-deep-dive">
+    <h2 style="margin-top:0">How mastery motivation works</h2>
+    <p>Mastery ambition is the drive to become excellent at something for its own sake. It is quieter than status ambition, so it rarely shows up on standard ambition tests, but psychologists have studied it for decades under a few different names.</p>
+
+    <h4>Why mastery feels so good: competence and flow</h4>
+    <p>Self-determination theory names competence, the feeling of growing more capable, as one of three basic psychological needs, along with autonomy and connection. Mastery goals feed that need directly, which helps explain why they go with higher wellbeing.</p>
+    <p>Mastery is also the main road into flow, the absorbed state where time disappears. Flow shows up when a task's challenge matches your skill, the goal is clear, and you get quick feedback (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5973526">Šimleša and colleagues, 2018</a>).</p>
+    <div class="flowmap" aria-label="Challenge versus skill">
+      <div>Challenge far above skill<br><strong>Anxiety</strong></div>
+      <div class="on">Challenge matches skill<br>Flow</div>
+      <div>Skill far above challenge<br><strong>Boredom</strong></div>
+    </div>
+    <p>As your skill grows, the same task gets boring. Mastery-driven people keep raising the challenge to stay in flow, and that is how they improve.</p>
+
+    <h4>High Mastery with lower Drive</h4>
+    <p>A common pattern is a strong Mastery score next to a lower Drive score. You love getting better, but you don't feel a constant push to set big goals. That usually means your ambition is <em>interest-led</em>: it switches on hard when something grabs you and stays quiet otherwise. It is a real form of ambition, just not a restless one.</p>
+    <p>The risk is that progress depends on mood. Things that help:</p>
+    <ul>
+      <li><strong>Make practice the default.</strong> A fixed time and place each week beats waiting to feel motivated.</li>
+      <li><strong>Pick one main craft per season.</strong> Many interests are fine, but depth comes from staying with one long enough to break through plateaus.</li>
+      <li><strong>Add a finish line.</strong> A song recorded, a piece shown, an app shipped or an experiment written up turns practice into visible progress.</li>
+      <li><strong>Find your edge.</strong> Practice the parts just beyond your current skill, not the parts you already enjoy and do well.</li>
+      <li><strong>Get feedback from people a step ahead.</strong> A teacher, a community or a critique group speeds up improvement.</li>
+      <li><strong>Track progress against yourself.</strong> Keep old work and compare it with new work every few months.</li>
+    </ul>
+
+    <h4>Watch-outs</h4>
+    <ul>
+      <li><strong>Perfectionism.</strong> High standards can turn into never finishing. Decide what "good enough" means before you start.</li>
+      <li><strong>Mastery-avoidance.</strong> Worrying about getting worse or losing a skill was linked to slightly lower performance in the same meta-analysis.</li>
+      <li><strong>Hiding your work.</strong> Mastery-driven people often undersell themselves. Sharing work is part of the craft, not bragging.</li>
+    </ul>
+  </div>
+
+</section>
+
+<section id="people">
+  <h2>People driven by mastery more than status</h2>
+  <p class="lead">History is full of people whose own words and choices show they cared more about the work than the rewards. Nobody can see inside someone's head, so each example below rests on documented choices or their own statements.</p>
+  <div class="people">
+    <div class="card person">
+      <div class="field">Mathematics</div>
+      <h3><a href="https://en.wikipedia.org/wiki/Grigori_Perelman">Grigori Perelman</a></h3>
+      <p>Solved the Poincaré conjecture, one of the hardest problems in mathematics. In 2006 he became the only person ever to decline the Fields Medal. In 2010 he also turned down the $1 million Millennium Prize, saying the prize committee was unfair to another mathematician.</p>
+      <p class="said">"I'm not interested in money or fame."</p>
+    </div>
+    <div class="card person">
+      <div class="field">Art</div>
+      <h3><a href="https://en.wikipedia.org/wiki/Hokusai">Katsushika Hokusai</a></h3>
+      <p>Made more than 30,000 paintings, sketches and prints, and worked under at least 30 names. At 73, in the afterword to <em>One Hundred Views of Mount Fuji</em>, he wrote that he had only partly understood nature. He hoped to keep improving until 110.</p>
+      <p class="said">At 110, "each dot, each line will possess a life of its own."</p>
+    </div>
+    <div class="card person">
+      <div class="field">Music</div>
+      <h3><a href="https://en.wikipedia.org/wiki/Johann_Sebastian_Bach">Johann Sebastian Bach</a></h3>
+      <p>As a church musician in Leipzig, he wrote new cantatas for nearly every Sunday and holiday of his first year. In his lifetime he was known mostly as an organist, and few of his compositions circulated widely. His fame as a composer came after Mendelssohn revived the <em>St Matthew Passion</em> in 1829.</p>
+    </div>
+    <div class="card person">
+      <div class="field">Poetry</div>
+      <h3><a href="https://en.wikipedia.org/wiki/Emily_Dickinson">Emily Dickinson</a></h3>
+      <p>Wrote nearly 1,800 poems, but only 10 were published while she was alive. She told a mentor that publishing was as foreign to her "as Firmament to Fin."</p>
+    </div>
+    <div class="card person">
+      <div class="field">Photography</div>
+      <h3><a href="https://en.wikipedia.org/wiki/Vivian_Maier">Vivian Maier</a></h3>
+      <p>Worked as a nanny for about 40 years and took more than 150,000 photographs, which she showed to almost no one. Her work was found only after her storage unit was auctioned in 2007. It has since won wide critical acclaim.</p>
+    </div>
+    <div class="card person">
+      <div class="field">Technology</div>
+      <h3><a href="https://en.wikipedia.org/wiki/Steve_Wozniak">Steve Wozniak</a></h3>
+      <p>Designed the first Apple computers. He "enjoyed engineering, not management," and later wanted no bigger role than engineer. When Apple went public in 1980, he offered $10 million of his own stock to early employees.</p>
+    </div>
+    <div class="card person">
+      <div class="field">Physics</div>
+      <h3><a href="https://en.wikipedia.org/wiki/Richard_Feynman">Richard Feynman</a></h3>
+      <p>Won the 1965 Nobel Prize for physics, yet resigned from the National Academy of Sciences, one of science's most prestigious memberships. A collection of his talks is titled <em>The Pleasure of Finding Things Out</em>, which sums up his attitude to the work.</p>
+    </div>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">What they have in common</h3>
+    <ul style="margin-bottom:0">
+      <li><strong>The work was its own reward.</strong> Several kept going for years with little or no recognition.</li>
+      <li><strong>Their standard was internal.</strong> They measured themselves against the work or their past selves, not against rivals.</li>
+      <li><strong>Recognition often came late or after death.</strong> Status was a side effect, not the goal.</li>
+      <li><strong>Mastery did not always mean finishing or sharing.</strong> Dickinson and Maier left most of their work unseen, which is part of why so much of it nearly disappeared.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="finishing-sec">
+  <div class="card finish" id="finishing">
+    <h3 style="margin-top:0">Finishing and polishing: from rough form to finished piece</h3>
+    <p>Many mastery-driven people are great at the start of a project and weak at the end. You get the basic structure and feel, then the detailed polish gets skipped. That is a very common pattern, and it comes from how motivation works, not from a lack of talent.</p>
+    <div class="phases" aria-label="Three phases of a project and how rewarding each feels">
+      <div><b>1. Rough form</b>Blocking in the shape, idea or structure. Big, visible changes every hour.<div class="meter"><i style="width:90%"></i></div></div>
+      <div><b>2. Refine</b>Fixing proportions, details and problems. Changes get smaller.<div class="meter"><i style="width:55%"></i></div></div>
+      <div><b>3. Polish</b>Surfaces, edges, timing, clean-up. Slow, repetitive, small visible change.<div class="meter"><i style="width:20%"></i></div></div>
+    </div>
+    <p class="note" style="margin-top:4px">The blue bar is an illustration of how much visible reward each hour of work tends to give, not measured data.</p>
+
+    <h4>Why polish gets skipped</h4>
+    <ul>
+      <li><strong>The reward comes early.</strong> Discovery and big changes happen at the start. Polish gives little visible payoff per hour, so it feels like a chore. A review of 691 studies found that tasks that feel unpleasant, and rewards that feel far away, are the ones people put off. Impulsiveness and distraction make it worse (<a href="https://www.sciencedaily.com/releases/2007/01/070110090851.htm">Steel, 2007</a>).</li>
+      <li><strong>"Done" has no clear line.</strong> Polish could go on forever, so there is no obvious finish to aim at.</li>
+      <li><strong>Doubt about the payoff.</strong> If you're not sure polish will make the piece much better, it is hard to care. Low confidence in finishing was another strong predictor of putting things off in the same review.</li>
+      <li><strong>Mastery loves new learning.</strong> Polish mostly uses skills you already have, so it gives less of the learning buzz that pulls you in.</li>
+      <li><strong>It's usually not perfectionism.</strong> The same review found perfectionists actually procrastinate slightly less, though they worry more.</li>
+    </ul>
+
+    <h4>What helps you finish</h4>
+    <ol class="steps">
+      <li><strong>Treat polish as its own skill to master.</strong> Finishing techniques like sanding, smoothing, mixing, editing and detailing are crafts in themselves. Framing polish as "leveling up a new skill" brings your Mastery drive into the last stage.</li>
+      <li><strong>Define "done" before you start.</strong> Write a short finish checklist for the piece. For a sculpture that might be smooth transitions, clean edges, surface texture and a finished base.</li>
+      <li><strong>Use if-then plans.</strong> For example, "If the rough form is done, then my next session is polish only." A meta-analysis of 94 studies found if-then plans gave a medium-to-large boost to reaching goals (d = .65). They worked best for staying on track once started (<a href="https://cancercontrol.cancer.gov/brp/research/constructs/implementation-intentions">Gollwitzer and Sheeran, 2006</a>).</li>
+      <li><strong>Split build sessions from polish sessions.</strong> Polish with music or a podcast on, at a low-energy time of day, so it does not compete with the fun creative work.</li>
+      <li><strong>Timebox it.</strong> Do 25-minute polish sprints and stop while it is still going okay. Short and repeatable beats long and dreaded.</li>
+      <li><strong>Take photos before and after.</strong> Side-by-side photos make small improvements visible, which fixes the "nothing changes" feeling.</li>
+      <li><strong>Pick one piece in every few to finish fully.</strong> Not everything needs full polish. Choose which works are studies and which are finished pieces, and take those all the way.</li>
+      <li><strong>Make the finish line social.</strong> Promise to show, gift, post or sell the piece by a date. A real deadline with a real person behind it is one of the strongest pushes for low Drive.</li>
+      <li><strong>Decide the polish level per piece.</strong> A sketch, a gift and a portfolio piece each need a different amount of finish. Choosing on purpose turns "I skipped it" into "I chose it."</li>
+    </ol>
+    <p style="margin-bottom:0">Unfinished studies are not failures. Rough work is how you explore. The goal is to finish some things on purpose, so your best ideas get the polish they deserve.</p>
+  </div>
+</section>
+
+</div>
+<div class="view" id="view-quiz" data-view="quiz">
+<div class="part" id="part-quiz"><span>The quiz</span></div>
+<section id="quiz">
+  <h2>The Ambition Profile quiz</h2>
+  <p class="lead">30 statements, about 5 minutes. It measures five things: how hard you push (Drive), and what you push toward (Status, Mastery, Contribution), plus how healthy that push feels (Balance).</p>
+  <div class="card" id="quiz-card">
+    <div class="hint" id="quiz-step">Page 1 of 6</div>
+    <div class="progress"><div id="quiz-progress"></div></div>
+    <div class="hint" id="quiz-count">0 of 30 answered</div>
+    <div id="quiz-page"></div>
+    <div class="quiz-nav">
+      <button id="btn-back">Back</button>
+      <button class="primary" id="btn-next" disabled>Next</button>
+    </div>
+  </div>
+  <p class="note">This is a self-reflection tool built on the research above, not a validated psychological test.</p>
+
+  <div id="results">
+    <div class="card arch-hero">
+      <div class="kicker">Your ambition archetype</div>
+      <h3 id="r-name"></h3>
+      <p class="tagline" id="r-tagline"></p>
+    </div>
+    <div class="card">
+      <p id="r-desc" style="margin-top:0"></p>
+      <h4 style="margin-bottom:4px">Your five scores</h4>
+      <p class="note" style="margin-top:0">0 to 100. The dashed line marks the middle (50). <a href="#facets">What each facet means</a></p>
+      <div class="bars" id="chart-scores"></div>
+      <div class="axis"><span></span><div class="ticks"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div><span></span></div>
+    </div>
+    <div class="card">
+      <h4 style="margin:0 0 4px">What your scores mean</h4>
+      <p class="note" style="margin-top:0">Low is 0 to 39, medium is 40 to 64, high is 65 to 100.</p>
+      <div class="yourbands" id="r-bands"></div>
+    </div>
+    <div class="card">
+      <h4 style="margin:0 0 4px">Where you sit on the ambition map</h4>
+      <p class="note" style="margin-top:0">Up means more drive. Left means status is your strongest pull; right means mastery or contribution is.</p>
+      <div id="chart-map"></div>
+    </div>
+    <div class="card flag" id="r-flag"></div>
+    <div class="lists" id="r-lists"></div>
+    <div style="text-align:center;margin-top:20px"><button id="btn-retake">Retake the quiz</button></div>
+  </div>
+</section>
+
+</div>
+<div class="view" id="view-archetypes" data-view="archetypes">
+<div class="part" id="part-arch"><span>Archetypes</span></div>
+<section id="archetypes">
+  <h2>All nine archetypes</h2>
+  <p class="lead">Your archetype comes from your Drive score and which direction your goals lean. Tap any card to see its full profile and real people who fit the pattern.</p>
+  <div class="gallery" id="gallery"></div>
+</section>
+
+</div>
+<div class="view" id="view-sources" data-view="sources">
+<section id="sources">
+  <h2>Sources</h2>
+  <ul class="note" style="font-size:14px">
+    <li><a href="https://academicnewsletter.sufe.edu.cn/info/371074">Judge and Kammeyer-Mueller (2012), On the value of aiming high, Journal of Applied Psychology</a></li>
+    <li><a href="https://fortune.com/2012/03/07/ambition-success-happiness-not-quite/">Fortune (2012), coverage of the Judge study</a></li>
+    <li><a href="https://www.ndsu.edu/fileadmin/psychology/Colloquium_Readings/Jones_et_al_2017.pdf">Jones, Sherman and Hogan (2017), Where is ambition in factor models of personality?</a></li>
+    <li><a href="https://boris.unibe.ch/156086/1/1-s2.0-S000187912100049X-main.pdf">Hirschi and Spurk (2021), Striving for success, Journal of Vocational Behavior</a></li>
+    <li><a href="https://www.frontiersin.org/articles/10.3389/fpsyg.2019.02174/full">Martela, Bradshaw and Ryan (2019), Expanding the map of intrinsic and extrinsic aspirations</a></li>
+    <li><a href="https://www.apa.org/pubs/highlights/spotlight/passion-self-growth">APA summary of Vallerand (2024) on harmonious and obsessive passion</a></li>
+    <li><a href="https://researchonline.lse.ac.uk/id/eprint/101358">Curran and colleagues (2015), meta-analysis of passion research</a></li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3974764">Van Yperen, Blaga and Postmes (2014), meta-analysis of achievement goals and performance</a></li>
+    <li><a href="https://www.sciencedaily.com/releases/2007/01/070110090851.htm">Steel (2007), The nature of procrastination, via ScienceDaily</a></li>
+    <li><a href="https://cancercontrol.cancer.gov/brp/research/constructs/implementation-intentions">Gollwitzer and Sheeran (2006), implementation intentions meta-analysis, via the National Cancer Institute</a></li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5973526">Šimleša and colleagues (2018), The Flow Engine Framework</a></li>
+  </ul>
+</section>
+
+</div>
+<nav class="tabs bottom" aria-label="Page parts, bottom"></nav>
+</main>
+<footer>Made December 2026. For reflection, not diagnosis.</footer>
+<div class="tooltip" id="tooltip"></div>
+
+<script>
+// ---------- tooltip ----------
+const tip = document.getElementById('tooltip');
+function bindTip(el, text) {
+  el.addEventListener('mousemove', e => {
+    tip.textContent = text; tip.style.opacity = 1;
+    tip.style.left = Math.min(e.clientX + 14, window.innerWidth - 270) + 'px';
+    tip.style.top = (e.clientY + 14) + 'px';
+  });
+  el.addEventListener('mouseleave', () => { tip.style.opacity = 0; });
+}
+
+// ---------- bar chart ----------
+function barChart(id, rows, max, fmt, midline) {
+  const box = document.getElementById(id);
+  box.innerHTML = '';
+  rows.forEach(r => {
+    const row = document.createElement('div');
+    row.className = 'bar-row';
+    row.innerHTML = `<div class="bar-label">${r.label}</div>
+      <div class="bar-track">${midline ? '<div style="position:absolute;left:50%;top:-4px;bottom:-4px;border-left:1px dashed var(--text-secondary)"></div>' : ''}
+      <div class="bar-fill" style="width:0;background:${r.color}"></div></div>
+      <div class="bar-val">${fmt(r.value)}</div>`;
+    box.appendChild(row);
+    bindTip(row, r.tip || `${r.label}: ${fmt(r.value)}`);
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      row.querySelector('.bar-fill').style.width = (r.value / max * 100) + '%';
+    }));
+  });
+}
+const f2 = v => v.toFixed(2).replace(/^0/, '');
+barChart('chart-corr', [
+  { label: 'Achievement striving', value: 0.62, color: 'var(--s1)', tip: 'Achievement striving (a facet of conscientiousness): r = .62' },
+  { label: 'Competitiveness', value: 0.53, color: 'var(--s1)', tip: 'Trait competitiveness: r = .53' },
+  { label: 'Future focus', value: 0.39, color: 'var(--s1)', tip: 'Future time perspective: r = .39' },
+], 1, f2);
+barChart('chart-career', [
+  { label: 'Career satisfaction', value: 0.23, color: 'var(--s1)', tip: 'Career satisfaction: beta = .23' },
+  { label: 'Promotions', value: 0.16, color: 'var(--s1)', tip: 'Number of promotions: beta = .16' },
+  { label: 'Salary', value: 0.15, color: 'var(--s1)', tip: 'Salary: beta = .15' },
+], 0.4, f2);
+
+// ---------- quiz data ----------
+const DIMS = {
+  drive:        { name: 'Drive',        color: 'var(--s1)', desc: 'How hard and how persistently you push toward goals' },
+  status:       { name: 'Status',       color: 'var(--s2)', desc: 'Pull toward money, rank, recognition and influence' },
+  mastery:      { name: 'Mastery',      color: 'var(--s3)', desc: 'Pull toward skill, learning and personal growth' },
+  contribution: { name: 'Contribution', color: 'var(--s4)', desc: 'Pull toward helping others, relationships and lasting meaning' },
+  balance:      { name: 'Balance',      color: 'var(--s5)', desc: 'How freely chosen and life-compatible your drive feels' },
+};
+// r: reverse-scored
+const ITEMS = [
+  ['drive', 'I set goals that stretch me beyond what I have already done.'],
+  ['status', 'Earning a lot of money is important to me.'],
+  ['mastery', 'I enjoy practicing a skill until I get really good at it.'],
+  ['contribution', 'I want my life to make a real difference for other people.'],
+  ['balance', 'My goals fit well with the rest of my life.'],
+  ['drive', 'When something gets hard, I keep pushing rather than giving up.'],
+  ['status', 'I want to be recognized or admired for what I achieve.'],
+  ['mastery', 'I am usually learning something new on my own.'],
+  ['contribution', 'Helping my family, friends or community motivates me more than rewards do.'],
+  ['balance', 'I feel guilty or anxious when I am not being productive.', true],
+  ['drive', 'I often think about what I want to accomplish in the coming years.'],
+  ['status', 'I like to come out ahead when I compare myself with others.'],
+  ['mastery', 'I want to become a wiser, better person over time.'],
+  ['contribution', 'I would work hard on something meaningful even if it paid little.'],
+  ['balance', 'I can step away from my goals and fully rest.'],
+  ['drive', 'I would rather attempt something big and fall short than play it safe.'],
+  ['status', 'Moving up, like a better title or a bigger role, matters to me.'],
+  ['mastery', 'I take pride in doing high-quality work even when no one checks it.'],
+  ['contribution', 'Investing in relationships is one of my main goals in life.'],
+  ['balance', 'My goals sometimes crowd out sleep, health or relationships.', true],
+  ['drive', 'I feel restless when I am not working toward something.'],
+  ['status', 'I would like to have influence over decisions and people.'],
+  ['mastery', 'I look for feedback so I can improve.'],
+  ['contribution', 'I want to leave something behind that outlives me.'],
+  ['balance', 'I pursue my goals because I want to, not because I feel I have to.'],
+  ['drive', 'I am generally happy to keep things the way they are.', true],
+  ['status', 'How other people see my success matters to me.'],
+  ['mastery', 'I love going deep into a subject that interests me.'],
+  ['contribution', 'I feel most driven when I am serving a cause bigger than myself.'],
+  ['balance', 'My sense of worth depends on how much I achieve.', true],
+];
+const SCALE = ['Strongly disagree', 'Disagree', 'Neutral', 'Agree', 'Strongly agree'];
+const PER_PAGE = 5;
+const answers = new Array(ITEMS.length).fill(null);
+let page = 0;
+
+
+// ---------- score ranges per facet (same cutoffs as the archetype logic: low < 40, medium 40-64, high 65+) ----------
+const RANGES = [['Low', 0, 39], ['Medium', 40, 64], ['High', 65, 100]];
+const BANDS = {
+  drive: [
+    'You rarely feel a strong push toward goals. You are content to let things unfold, start when you feel like it, and avoid pressure. Calm and low stress, but projects can stall or stay unfinished.',
+    'You push when something matters or a deadline is real, and coast otherwise. Steady and sustainable, though big goals may need outside structure to keep moving.',
+    'You set stretch goals and keep going through setbacks. You feel restless when idle. You get a lot done, but can overcommit or find it hard to switch off.',
+  ],
+  status: [
+    'Money, titles and applause do little for you. You are hard to motivate with rewards or competition, and you may be misread as unambitious because most tests weight this heavily.',
+    'You like doing well in the world and being recognized, but you will not chase it at any cost. Rewards matter, but they are not the main reason you try.',
+    'Visible success drives you: income, rank, admiration, winning. Clear scoreboards keep you going. Satisfaction can fade fast after each win, and research links this pull to little extra happiness.',
+  ],
+  mastery: [
+    'You prefer using skills you already have over building new ones. You learn when you need to and care more about the result than the craft.',
+    'You enjoy getting better at some things, usually the ones that grab your interest, but you do not chase improvement everywhere.',
+    'Getting better is its own reward. You practice for the joy of it, go deep into subjects and take pride in quality nobody checks. This is one of the forms of ambition most tied to wellbeing.',
+  ],
+  contribution: [
+    'Your goals are mostly personal and self-directed. You may care about people a lot, but helping others is not what drives your effort.',
+    'Helping people and relationships matter to you and motivate you sometimes, alongside personal goals. You give when you can without making it your main mission.',
+    'You are most driven when serving people or a cause bigger than yourself. You would work hard for little pay if it mattered. Watch for burnout from giving too much.',
+  ],
+  balance: [
+    'Your drive feels more like pressure than choice: guilt when resting, goals crowding out sleep or relationships, worth tied to output. Research links this obsessive style to rumination and stress.',
+    'Your drive mostly fits your life, with some pressure at times. Watch for seasons when goals start crowding out rest or relationships.',
+    'Your drive feels freely chosen and fits the rest of your life. You can rest without guilt. Research links this harmonious style to better health, relationships and resilience.',
+  ],
+};
+const bandIndex = v => v >= 65 ? 2 : v >= 40 ? 1 : 0;
+function bandsHTML(f, score) {
+  return RANGES.map(([name, lo, hi], i) => `<div class="band${score != null && bandIndex(score) === i ? ' you' : ''}"><div><b>${name}</b><small>${lo}–${hi}</small>${score != null && bandIndex(score) === i ? `<span class="yt">You: ${score}</span>` : ''}</div><div>${BANDS[f][i]}</div></div>`).join('');
+}
+function renderFacetBands(scores) {
+  document.querySelectorAll('.bands').forEach(el => { el.innerHTML = bandsHTML(el.dataset.f, scores ? scores[el.dataset.f] : null); });
+}
+renderFacetBands(null);
+
+// ---------- archetypes ----------
+const ARCH = {
+  trailblazer: {
+    name: 'The Trailblazer', where: 'High drive, high on every direction',
+    tagline: 'You want to win, master it, and make it matter.',
+    desc: 'You push hard and you want it all: success others can see, real skill, and a positive mark on people. That combination is rare and powerful. It is also a lot to carry, so your main risk is spreading yourself across too many fronts.',
+    strengths: ['High energy and persistence', 'Can motivate others with a big vision', 'Balances results with quality and purpose', 'Comfortable with large, long goals'],
+    weaknesses: ['Can overcommit and spread too thin', 'Hard to feel "done" or satisfied', 'May expect the same intensity from others'],
+    growth: ['Choosing which fronts matter most this season', 'Measuring success by a few clear priorities', 'Letting rest be part of the plan'],
+    up: ['Pick one flagship goal per year and protect time for it', 'Find a mentor a step ahead in your main area', 'Turn your vision into a one-page plan with quarterly milestones'],
+    down: ['Drop or delegate one commitment each quarter', 'Schedule non-negotiable rest the way you schedule meetings', 'Ask "is this mine to do?" before saying yes'],
+  },
+  climber: {
+    name: 'The Climber', where: 'High drive, leans toward status',
+    tagline: 'You aim for the top and you track the score.',
+    desc: 'You are driven by visible success: advancement, income, recognition and influence. This is the classic form of ambition, and it reliably leads to more education, prestige and pay. Research also shows it does little for happiness on its own, so pairing it with deeper goals pays off.',
+    strengths: ['Clear, measurable goals', 'Competitive energy that gets results', 'Comfortable taking charge', 'Good at reading what gets rewarded'],
+    weaknesses: ['Satisfaction can fade quickly after each win', 'Can treat people as a means to an end', 'Self-worth may rise and fall with status'],
+    growth: ['Adding one goal that is about growth or other people', 'Defining "enough" for money and title', 'Building relationships that are not transactional'],
+    up: ['Write down the specific role, income or result you want and by when', 'Find the skills that gatekeep the next level and train them', 'Ask for stretch assignments and visibility'],
+    down: ['Stop checking how you rank against others for a month', 'Spend a set block each week on something with no audience', 'Ask what you would do if no one ever found out'],
+  },
+  craftsperson: {
+    name: 'The Craftsperson', where: 'High drive, leans toward mastery',
+    tagline: 'You want to get really, truly good at something.',
+    desc: 'Your ambition points at excellence and growth more than applause. You push hard to improve, often in ways others do not notice. This is one of the forms of ambition most linked to wellbeing, as long as perfectionism does not take over.',
+    strengths: ['Deep focus and discipline', 'High standards for quality', 'Keeps learning for the long run', 'Motivation does not depend on praise'],
+    weaknesses: ['Perfectionism can delay finishing or sharing', 'May undersell your work', 'Can neglect networking or visibility'],
+    growth: ['Shipping work before it feels perfect', 'Letting people see and use what you build', 'Teaching others what you know'],
+    up: ['Set a public deadline to share or publish your work', 'Enter a competition, exhibition or certification in your craft', 'Seek out people better than you and learn from them'],
+    down: ['Define "good enough" before you start a task', 'Cap practice sessions and protect recovery', 'Celebrate progress, not only flawless results'],
+  },
+  champion: {
+    name: 'The Champion', where: 'High drive, leans toward contribution',
+    tagline: 'You push hard for people and causes you believe in.',
+    desc: 'Your drive is aimed at making a difference: for family, community, faith or a cause. You can work as hard as any climber, but the prize is impact rather than status. This purpose-driven form of ambition is strongly tied to meaning and wellbeing.',
+    strengths: ['Strong sense of purpose', 'Builds trust and loyalty', 'Persists through setbacks when the cause matters', 'Inspires others to join in'],
+    weaknesses: ['Can burn out by giving too much', 'May neglect your own needs or finances', 'Difficulty saying no to people in need'],
+    growth: ['Setting boundaries that protect your energy', 'Accepting that your own goals also count', 'Building skills and resources that multiply your impact'],
+    up: ['Name the one group or cause you most want to serve and set a concrete goal for it', 'Learn a skill that would let you help more people at once', 'Find others who share the mission and organize together'],
+    down: ['Block time each week that is only for you', 'Practice one kind but firm "no" each week', 'Let others share the load instead of carrying it alone'],
+  },
+  strategist: {
+    name: 'The Strategist', where: 'Moderate drive, leans toward status',
+    tagline: 'You want to get ahead, on your own terms and timeline.',
+    desc: 'You care about doing well in the world: security, income, recognition. But you pursue it selectively rather than at all costs. You pick your moments and avoid burning yourself out, which is a sustainable way to climb.',
+    strengths: ['Practical and realistic', 'Good at choosing which battles to fight', 'Keeps a life outside of work', 'Steady progress without drama'],
+    weaknesses: ['Can settle for "fine" when more is possible', 'May wait too long for the perfect moment', 'Goals can drift without a deadline'],
+    growth: ['Turning general wants into specific targets', 'Taking one calculated risk a year', 'Connecting goals to something you care about beyond reward'],
+    up: ['Write a 12-month goal with a number and a date on it', 'Track one key metric weekly', 'Find an accountability partner'],
+    down: ['Notice when comparison is driving a goal rather than real desire', 'Keep one area of life free of targets', 'Measure your year by experiences as well as gains'],
+  },
+  explorer: {
+    name: 'The Explorer', where: 'Moderate drive, leans toward mastery',
+    tagline: 'You are ambitious about learning and growing, at your own pace.',
+    desc: 'Curiosity and self-improvement drive you more than titles do. You grow steadily, try new things, and pursue interests for their own sake. Your growth area is turning that curiosity into a few deeper commitments.',
+    strengths: ['Curious and open-minded', 'Enjoys learning for its own sake', 'Adaptable and resilient', 'Rarely burns out'],
+    weaknesses: ['Can jump between interests without finishing', 'May underestimate what you could achieve', 'Others may misread you as unambitious'],
+    growth: ['Choosing one interest to go deep on', 'Finishing projects and making them visible', 'Owning the word "ambitious" for your kind of drive'],
+    up: ['Pick one skill and commit to 90 days of regular practice', 'Turn a curiosity into a project with a finish line', 'Share what you learn through teaching, writing or making'],
+    down: ['Let some interests stay hobbies with no goals attached', 'Rest without feeling you must be learning', 'Enjoy the process instead of tracking progress'],
+  },
+  anchor: {
+    name: 'The Anchor', where: 'Moderate drive, leans toward contribution',
+    tagline: 'Your ambition is to be there for people, steadily and for the long haul.',
+    desc: 'You invest in people: family, friends, community, faith. Your goals are often relational and quiet, so they rarely show up on conventional ambition tests. Yet research ranks relationships and contribution among the goals most linked to a good life.',
+    strengths: ['Reliable and loyal', 'Strong relationships', 'Grounded sense of what matters', 'A stabilizing presence for others'],
+    weaknesses: ['May put your own growth last', 'Can avoid goals that feel self-focused', 'Contributions can go unrecognized'],
+    growth: ['Setting at least one goal that is just for you', 'Speaking up for your own needs', 'Seeing your steady care as a real form of ambition'],
+    up: ['Choose one way to deepen your impact, like leading, mentoring or organizing', 'Learn a skill that helps the people you care about', 'Set a personal goal alongside your service goals'],
+    down: ['Let others help you too', 'Guard rest time from requests', 'Notice when obligation, not love, is driving you'],
+  },
+  dreamer: {
+    name: 'The Dreamer', where: 'Low drive, strong values',
+    tagline: 'You know what matters to you. The push is what is missing.',
+    desc: 'You care deeply about growth, people or success, but you do not feel a strong push to chase it right now. That gap is common, and it is often about energy, confidence, circumstance or not yet having a concrete next step, not a lack of ambition.',
+    strengths: ['Clear values and imagination', 'Low risk of burnout', 'Reflective and self-aware', 'Content with simple things'],
+    weaknesses: ['Ideas may stay ideas', 'Can feel stuck or frustrated with yourself', 'Waiting for motivation before acting'],
+    growth: ['Turning one value into one small, concrete action', 'Building momentum through tiny wins', 'Checking what drains your energy'],
+    up: ['Pick the value you score highest on and choose one 15-minute action for this week', 'Act first and let motivation follow', 'Tell someone your goal and check in with them'],
+    down: ['If you are content, that is allowed: not every season needs a big goal', 'Drop goals you only hold because you feel you should', 'Enjoy what you already have'],
+  },
+  contented: {
+    name: 'The Contented', where: 'Low drive, no strong pull',
+    tagline: 'You are at peace with where you are.',
+    desc: 'You do not feel a strong pull toward status, mastery or causes right now, and you are not pushing hard. That can reflect real contentment, a restful season, or low energy. Research finds conventional ambition adds very little to happiness, so this is not a flaw.',
+    strengths: ['Calm and easygoing', 'Present-focused and appreciative', 'Low stress', 'Easy to be around'],
+    weaknesses: ['Can drift when circumstances change', 'May miss opportunities', 'Hard to motivate yourself when needed'],
+    growth: ['Checking whether contentment or low mood is behind low drive', 'Finding one thing you are curious about', 'Keeping a few basic goals for health and security'],
+    up: ['Try three new activities and notice which one pulls at you', 'Set one small goal you would enjoy reaching', 'Spend time around people who are excited about something'],
+    down: ['Protect your calm when others push their goals onto you', 'Notice and resist "shoulds" that do not fit you', 'Keep investing in rest and relationships'],
+  },
+};
+
+// extra tips per archetype
+const MORE = {
+  trailblazer: {
+    up: ['Review your goals every quarter and cut anything that no longer fits the big picture', 'Build a small team or partnership so your ideas scale beyond your own hours', 'Keep one learning goal going alongside your results goals'],
+    down: ['Pick one area each month where "good enough" is the target', 'Take a full day off each week with no goal work at all', 'Celebrate finished goals before starting the next one'],
+  },
+  climber: {
+    up: ['Build relationships with people one or two levels above you', 'Document your wins so you can make your case for the next step', 'Learn to negotiate pay and roles; it compounds over a career'],
+    down: ['List what you would still do if it never got you ahead', 'Give credit away freely and notice how it feels', 'Set a monthly time limit on comparing yourself with others online'],
+  },
+  craftsperson: {
+    up: ['Pick a "signature" project that shows your best skill and take it all the way', 'Teach or mentor someone; explaining your craft sharpens it', 'Learn the business side of your craft so it can support you'],
+    down: ['Practice finishing quickly: one rough piece per week with no polish allowed', 'Spend time on a hobby where you are a beginner and that is fine', 'Ask for help with the parts of a project you do not need to master'],
+  },
+  champion: {
+    up: ['Measure your impact with something simple, like people helped or hours given', 'Train others so the work continues without you', 'Learn to tell the story of your cause so more people join'],
+    down: ['Check in with your own health and finances once a month', 'Remember that rest keeps you able to help for the long run', 'Let some needs go unmet by you; you are not the only helper'],
+  },
+  strategist: {
+    up: ['Pick one skill that would clearly raise your value and spend 3 hours a week on it', 'Review your career or life direction once a year in writing', 'Say yes to one opportunity that scares you a little'],
+    down: ['Drop one goal that only exists because others expect it', 'Plan time with people that has no networking angle', 'Notice when "strategic" is a cover for avoiding risk you actually want to take'],
+  },
+  explorer: {
+    up: ['Turn your curiosity into a 30-day challenge with a visible result at the end', 'Join a class, club or online community around your main interest', 'Keep a "finished" shelf or folder and add to it every month'],
+    down: ['Allow some interests to stay casual with no output expected', 'Skip the guilt over abandoned projects; exploration is part of learning', 'Learn for the fun of it at least once a week'],
+  },
+  anchor: {
+    up: ['Take on one leadership role in a group you already serve', 'Ask for feedback on how you could help more effectively', 'Set one personal growth goal and protect time for it like you would for others'],
+    down: ['Say "let me think about it" before agreeing to new requests', 'Plan regular time that refills you, alone or with people who give back', 'Accept help when it is offered'],
+  },
+  dreamer: {
+    up: ['Lower the bar to start: 10 minutes counts, and so does a rough version', 'Use if-then plans: "If it is after dinner on Tuesday, then I work on it for 15 minutes"', 'Find an accountability partner or a group that meets regularly', 'Keep a visible progress board, like a wall, a notebook or photos', 'Finish small things often to build the habit of finishing', 'Pair the work you avoid with something you enjoy, like music or a favorite drink'],
+    down: ['Let go of "should" goals that do not come from your own values', 'Keep dreaming time; imagination is where your ideas come from', 'Value your calm; low pressure is a strength, not a flaw'],
+  },
+  contented: {
+    up: ['Notice what you talk about most when you are relaxed; it often points to a hidden interest', 'Say yes to one invitation a month to try something new', 'Set one easy goal for health or money so the basics stay covered'],
+    down: ['Practice explaining your choices without apologizing for them', 'Keep the routines that make your life feel good', 'Remember that research finds conventional ambition adds little to happiness'],
+  },
+};
+Object.keys(MORE).forEach(k => { ARCH[k].up.push(...MORE[k].up); ARCH[k].down.push(...MORE[k].down); });
+
+// real-world examples per archetype
+const PEOPLE = {
+  trailblazer: [
+    ['Benjamin Franklin', 'https://en.wikipedia.org/wiki/Benjamin_Franklin', 'Built a printing fortune, retired from business in his 40s, then did landmark science on electricity and helped found a library, a fire company and a university.'],
+    ['Dolly Parton', 'https://en.wikipedia.org/wiki/Dolly_Parton%27s_Imagination_Library', 'Became a star, wrote thousands of songs, and through her Imagination Library has given away well over 100 million free books to children in five countries.'],
+  ],
+  climber: [
+    ['Napoleon Bonaparte', 'https://en.wikipedia.org/wiki/Napoleon', 'Rose from a minor Corsican family to crown himself Emperor of the French in 1804.'],
+    ['Arnold Schwarzenegger', 'https://en.wikipedia.org/wiki/Arnold_Schwarzenegger', 'Wrote his goals on index cards each year, won seven Mr. Olympia titles, became a film star, then Governor of California. He once said, "I want to be rich. I want to be somebody."'],
+  ],
+  craftsperson: [
+    ['Marie Curie', 'https://en.wikipedia.org/wiki/Marie_Curie', 'Won Nobel Prizes in physics (1903) and chemistry (1911), and chose not to patent her method for isolating radium so other scientists could use it freely.'],
+    ['Jiro Ono', 'https://en.wikipedia.org/wiki/Jiro_Ono_(chef)', 'Sushi chef who spent decades refining one craft, the subject of the documentary <em>Jiro Dreams of Sushi</em> (2011).'],
+  ],
+  champion: [
+    ['Harriet Tubman', 'https://en.wikipedia.org/wiki/Harriet_Tubman', 'Escaped slavery, then returned again and again at great personal risk to lead others to freedom.'],
+    ['Martin Luther King Jr.', 'https://en.wikipedia.org/wiki/Martin_Luther_King_Jr.', 'Pastor who led the civil rights movement for over a decade, from the Montgomery bus boycott to the March on Washington.'],
+  ],
+  strategist: [
+    ['Warren Buffett', 'https://en.wikipedia.org/wiki/Warren_Buffett', 'Built great wealth through patient, selective investing: "If you aren\'t willing to own a stock for ten years, don\'t even think about owning it for ten minutes." He still lives in the Omaha house he bought in 1958 for $31,500.'],
+  ],
+  explorer: [
+    ['Leonardo da Vinci', 'https://en.wikipedia.org/wiki/Leonardo_da_Vinci', 'Filled about 13,000 pages of notes on anatomy, optics, engineering, botany and more, and left numerous works unfinished. Fewer than 25 major paintings are attributed to him.'],
+    ['Charles Darwin', 'https://en.wikipedia.org/wiki/Charles_Darwin', 'Spent about eight years studying barnacles, and waited some 21 years to publish his theory of natural selection, finally doing it when another naturalist reached the same idea.'],
+  ],
+  anchor: [
+    ['Fred Rogers', 'https://en.wikipedia.org/wiki/Fred_Rogers', 'Ordained minister who made <em>Mister Rogers\' Neighborhood</em> for 33 years (895 episodes) and made sure every viewer letter got a reply he had read and signed.'],
+    ['Brother Lawrence', 'https://en.wikipedia.org/wiki/Brother_Lawrence', 'A 17th-century monk who worked as a cook and later repaired sandals. His letters and talks became <em>The Practice of the Presence of God</em>.'],
+  ],
+  dreamer: [
+    ['Franz Kafka', 'https://en.wikipedia.org/wiki/Franz_Kafka', 'Wrote fiction alongside his day job as an insurance officer, finished none of his novels, and asked a friend to burn his manuscripts "unread." The friend published them instead.'],
+    ['Fernando Pessoa', 'https://en.wikipedia.org/wiki/Fernando_Pessoa', 'Worked as a commercial translator, published only a handful of books, and left a trunk of 25,574 pages of unpublished and unfinished writing.'],
+  ],
+  contented: [
+    ['Diogenes', 'https://en.wikipedia.org/wiki/Diogenes', 'Greek philosopher who lived in a large jar and gave up wealth. When Alexander the Great offered him anything, he asked him to stand out of his sun.'],
+    ['Epicurus', 'https://en.wikipedia.org/wiki/Epicurus', 'Greek philosopher who taught that a happy life comes from simple pleasures, friendship and freedom from worry, not from wealth or power.'],
+  ],
+};
+const peopleHTML = k => `<ul class="arch-people">${PEOPLE[k].map(([n, u, t]) => `<li><a href="${u}">${n}</a>: ${t}</li>`).join('')}</ul>`;
+const ORDER = ['trailblazer', 'climber', 'craftsperson', 'champion', 'strategist', 'explorer', 'anchor', 'dreamer', 'contented'];
+
+function pickArchetype(s) {
+  const dirs = { status: s.status, mastery: s.mastery, contribution: s.contribution };
+  const top = Object.keys(dirs).reduce((a, b) => dirs[b] > dirs[a] ? b : a);
+  const topVal = dirs[top];
+  if (s.drive < 40) return topVal >= 65 ? 'dreamer' : 'contented';
+  if (s.drive >= 65) {
+    if (s.status >= 65 && s.mastery >= 65 && s.contribution >= 65) return 'trailblazer';
+    return { status: 'climber', mastery: 'craftsperson', contribution: 'champion' }[top];
+  }
+  return { status: 'strategist', mastery: 'explorer', contribution: 'anchor' }[top];
+}
+
+// ---------- quiz rendering ----------
+const pageBox = document.getElementById('quiz-page');
+const btnNext = document.getElementById('btn-next');
+const btnBack = document.getElementById('btn-back');
+const pages = Math.ceil(ITEMS.length / PER_PAGE);
+
+function renderPage() {
+  pageBox.innerHTML = '';
+  for (let i = page * PER_PAGE; i < Math.min((page + 1) * PER_PAGE, ITEMS.length); i++) {
+    const q = document.createElement('div');
+    q.className = 'q';
+    q.innerHTML = `<div class="q-text"><span class="q-num">${i + 1}.</span>${ITEMS[i][1]}</div>
+      <div class="scale" role="radiogroup" aria-label="${ITEMS[i][1]}">
+      ${SCALE.map((lab, v) => `<input type="radio" id="q${i}v${v}" name="q${i}" value="${v + 1}" ${answers[i] === v + 1 ? 'checked' : ''}>
+        <label for="q${i}v${v}"><span class="dot"></span>${lab}</label>`).join('')}
+      </div>`;
+    pageBox.appendChild(q);
+  }
+  pageBox.querySelectorAll('input').forEach(inp => inp.addEventListener('change', () => {
+    answers[+inp.name.slice(1)] = +inp.value;
+    updateNav();
+  }));
+  document.getElementById('quiz-step').textContent = `Page ${page + 1} of ${pages}`;
+  btnNext.textContent = page === pages - 1 ? 'See my results' : 'Next';
+  updateNav();
+}
+function updateNav() {
+  const done = answers.filter(a => a !== null).length;
+  document.getElementById('quiz-progress').style.width = (done / ITEMS.length * 100) + '%';
+  document.getElementById('quiz-count').textContent = `${done} of ${ITEMS.length} answered`;
+  const start = page * PER_PAGE, end = Math.min(start + PER_PAGE, ITEMS.length);
+  btnNext.disabled = answers.slice(start, end).some(a => a === null);
+  btnBack.disabled = page === 0;
+}
+btnBack.addEventListener('click', () => { if (page > 0) { page--; renderPage(); } });
+btnNext.addEventListener('click', () => {
+  if (page < pages - 1) { page++; renderPage(); document.getElementById('quiz-card').scrollIntoView({ behavior: 'smooth' }); }
+  else showResults();
+});
+document.getElementById('btn-retake').addEventListener('click', () => {
+  answers.fill(null); page = 0; renderPage();
+  document.getElementById('results').style.display = 'none';
+  document.getElementById('quiz-card').style.display = '';
+  document.getElementById('quiz-card').scrollIntoView({ behavior: 'smooth' });
+});
+
+function computeScores() {
+  const sums = {}, counts = {};
+  ITEMS.forEach(([dim, , rev], i) => {
+    const v = rev ? 6 - answers[i] : answers[i];
+    sums[dim] = (sums[dim] || 0) + v; counts[dim] = (counts[dim] || 0) + 1;
+  });
+  const s = {};
+  Object.keys(sums).forEach(d => { s[d] = Math.round(((sums[d] / counts[d]) - 1) / 4 * 100); });
+  return s;
+}
+
+let ARCH_KEY = null;
+function listsHTML(a) {
+  const block = (title, items) => `<div class="card"><h4>${title}</h4><ul>${items.map(x => `<li>${x}</li>`).join('')}</ul></div>`;
+  return block('Strengths', a.strengths) + block('Weaknesses', a.weaknesses) + block('Growth areas', a.growth) +
+    block('To raise your ambition', a.up) + block('To dial it down', a.down) +
+    `<div class="card"><h4>People who fit this pattern</h4>${peopleHTML(ARCH_KEY)}<p class="note" style="margin-bottom:0">Examples based on their documented lives. Real people are more complex than any one type.</p></div>`;
+}
+
+function showResults() {
+  const s = computeScores();
+  const key = pickArchetype(s);
+  ARCH_KEY = key;
+  const a = ARCH[key];
+  document.getElementById('quiz-card').style.display = 'none';
+  const res = document.getElementById('results');
+  res.style.display = 'block';
+  document.getElementById('r-name').textContent = a.name;
+  document.getElementById('r-tagline').textContent = a.tagline;
+  document.getElementById('r-desc').textContent = a.desc;
+  barChart('chart-scores', Object.keys(DIMS).map(d => ({
+    label: DIMS[d].name, value: s[d], color: DIMS[d].color, tip: `${DIMS[d].name}: ${s[d]} / 100. ${DIMS[d].desc}.`
+  })), 100, v => String(v), true);
+  drawMap(s, key);
+  renderFacetBands(s);
+  document.getElementById('r-bands').innerHTML = Object.keys(DIMS).map(d => {
+    const i = bandIndex(s[d]);
+    return `<div class="band"><div><h5>${DIMS[d].name}: ${s[d]} (${RANGES[i][0].toLowerCase()})</h5>${BANDS[d][i]}</div></div>`;
+  }).join('');
+  const flag = document.getElementById('r-flag');
+  if (s.balance < 40) {
+    flag.className = 'card flag';
+    flag.innerHTML = `<strong>Balance check: ${s.balance} / 100.</strong> Your drive may feel more like pressure than choice. Research links that "obsessive" style to rumination, stress and self-neglect, even when performance is high. The "dial it down" tips below are worth trying first.`;
+  } else if (s.balance >= 65) {
+    flag.className = 'card flag ok';
+    flag.innerHTML = `<strong>Balance check: ${s.balance} / 100.</strong> Your drive feels freely chosen and fits with the rest of your life. Research links this "harmonious" style to better health, relationships and resilience.`;
+  } else {
+    flag.className = 'card flag ok';
+    flag.innerHTML = `<strong>Balance check: ${s.balance} / 100.</strong> Your drive is mostly in balance with the rest of your life. Watch for seasons when goals start crowding out rest or relationships.`;
+  }
+  document.getElementById('r-lists').innerHTML = listsHTML(a);
+  try { res.scrollIntoView({ block: 'start' }); } catch (e) {}
+}
+
+// ---------- ambition map (SVG) ----------
+function drawMap(s, key) {
+  const W = 640, H = 380, m = { l: 56, r: 20, t: 20, b: 48 };
+  const iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const dir = Math.max(-100, Math.min(100, Math.max(s.mastery, s.contribution) - s.status)); // -100..100
+  const x = v => m.l + (v + 100) / 200 * iw;
+  const y = v => m.t + (100 - v) / 100 * ih;
+  const zones = [
+    { y0: 65, y1: 100, label: 'Climber / Trailblazer', x0: -100, x1: 0 },
+    { y0: 65, y1: 100, label: 'Craftsperson / Champion / Trailblazer', x0: 0, x1: 100 },
+    { y0: 40, y1: 65, label: 'Strategist', x0: -100, x1: 0 },
+    { y0: 40, y1: 65, label: 'Explorer / Anchor', x0: 0, x1: 100 },
+    { y0: 0, y1: 40, label: 'Contented / Dreamer', x0: -100, x1: 100 },
+  ];
+  let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Ambition map with your position: drive ${s.drive}, direction ${dir > 0 ? 'intrinsic' : 'status'}-leaning">`;
+  zones.forEach((z, i) => {
+    svg += `<rect x="${x(z.x0) + 1}" y="${y(z.y1) + 1}" width="${x(z.x1) - x(z.x0) - 2}" height="${y(z.y0) - y(z.y1) - 2}" rx="6" fill="var(--zone)" opacity="${i % 2 ? 0.9 : 0.6}"/>`;
+    svg += `<text x="${(x(z.x0) + x(z.x1)) / 2}" y="${y(z.y1) + 18}" text-anchor="middle" font-size="12" class="muted">${z.label}</text>`;
+  });
+  // axes
+  svg += `<line x1="${m.l}" y1="${y(0)}" x2="${W - m.r}" y2="${y(0)}" stroke="var(--text-secondary)"/>`;
+  svg += `<line x1="${m.l}" y1="${y(0)}" x2="${m.l}" y2="${y(100)}" stroke="var(--text-secondary)"/>`;
+  [0, 40, 65, 100].forEach(v => svg += `<text x="${m.l - 8}" y="${y(v) + 4}" text-anchor="end" font-size="11" class="muted">${v}</text>`);
+  svg += `<text x="16" y="${m.t + ih / 2}" transform="rotate(-90 16 ${m.t + ih / 2})" text-anchor="middle" font-size="12" class="muted">Drive</text>`;
+  svg += `<text x="${m.l}" y="${H - 14}" font-size="12" class="muted">&#8592; Status and rewards</text>`;
+  svg += `<text x="${W - m.r}" y="${H - 14}" text-anchor="end" font-size="12" class="muted">Mastery and contribution &#8594;</text>`;
+  // point
+  const px = x(dir), py = y(s.drive);
+  svg += `<circle cx="${px}" cy="${py}" r="11" fill="var(--accent)" stroke="var(--surface-1)" stroke-width="3"/>`;
+  const anchor = px > W - 140 ? 'end' : 'start';
+  svg += `<text x="${px + (anchor === 'end' ? -16 : 16)}" y="${py + 5}" text-anchor="${anchor}" font-size="14" font-weight="600">You</text>`;
+  svg += `</svg>`;
+  document.getElementById('chart-map').innerHTML = svg;
+}
+
+// ---------- gallery ----------
+const gal = document.getElementById('gallery');
+ORDER.forEach(k => {
+  const a = ARCH[k];
+  const c = document.createElement('div');
+  c.className = 'card';
+  c.id = 'arch-' + k;
+  c.innerHTML = `<h4>${a.name}</h4><div class="where">${a.where}</div><p>${a.tagline}</p>
+    <details class="more"><summary>Full profile</summary>
+      <p style="margin-top:10px">${a.desc}</p>
+      <h5>Strengths</h5><ul>${a.strengths.map(x => `<li>${x}</li>`).join('')}</ul>
+      <h5>Weaknesses</h5><ul>${a.weaknesses.map(x => `<li>${x}</li>`).join('')}</ul>
+      <h5>Growth areas</h5><ul>${a.growth.map(x => `<li>${x}</li>`).join('')}</ul>
+      <h5>To raise your ambition</h5><ul>${a.up.map(x => `<li>${x}</li>`).join('')}</ul>
+      <h5>To dial it down</h5><ul>${a.down.map(x => `<li>${x}</li>`).join('')}</ul>
+      <h5>People who fit this pattern</h5>${peopleHTML(k)}
+    </details>`;
+  c.addEventListener('click', e => { if (e.target.tagName !== 'SUMMARY') c.querySelector('details').open = true; });
+  gal.appendChild(c);
+});
+
+
+// ---------- mastery vs status charts ----------
+(function () {
+  const box = document.getElementById('chart-pairs');
+  const pairs = [['Power and money', .554, .571], ['Mastery and money', .322, .450], ['Mastery and power', .087, .253]];
+  box.innerHTML = '';
+  pairs.forEach(([lab, a, b], i) => {
+    [[a, 'var(--s1)', 'Sample 1'], [b, 'var(--s2)', 'Sample 2']].forEach(([v, c, sm], j) => {
+      const row = document.createElement('div');
+      row.className = 'bar-row pair';
+      row.innerHTML = `<div class="bar-label">${j === 0 ? lab : ''}</div><div class="bar-track"><div class="bar-fill" style="width:${v * 100}%;background:${c}"></div></div><div class="bar-val">${f2(v)}</div>`;
+      bindTip(row, `${lab}, ${sm}: r = ${f2(v)}`);
+      box.appendChild(row);
+    });
+    if (i < pairs.length - 1) { const g = document.createElement('div'); g.className = 'pair-gap'; box.appendChild(g); }
+  });
+  barChart('chart-combined', [
+    { label: 'Mastery', value: 79, color: 'var(--s3)' },
+    { label: 'Status', value: 25, color: 'var(--s2)' },
+    { label: 'Combined score', value: 52, color: 'var(--text-secondary)', tip: 'Average of 79 and 25 = 52' },
+  ], 100, v => String(v));
+})();
+
+
+// ---------- tabs (no scrolling needed) ----------
+const VIEWS = [['basics', 'Basics'], ['facets', 'Facets'], ['mastery', 'Mastery'], ['quiz', 'Quiz'], ['archetypes', 'Archetypes'], ['sources', 'Sources']];
+const tabBars = [...document.querySelectorAll('.tabs')];
+tabBars.forEach(bar => {
+  bar.innerHTML = VIEWS.map(([v, l]) => `<button type="button" role="tab" data-v="${v}">${l}</button>`).join('');
+  bar.setAttribute('role', 'tablist');
+});
+function toTop() {
+  try { document.getElementById('tabs-top').scrollIntoView({ block: 'start' }); } catch (e) {}
+  try { window.scrollTo(0, 0); } catch (e) {}
+}
+function showView(v, target) {
+  document.querySelectorAll('.view').forEach(el => el.classList.toggle('on', el.dataset.view === v));
+  tabBars.forEach(bar => bar.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.v === v)));
+  try { localStorage.setItem('ambition-view', v); } catch (e) {}
+  const el = target && document.getElementById(target);
+  if (el && el.closest('.view')) { try { el.scrollIntoView({ block: 'start' }); } catch (e) {} }
+  else toTop();
+}
+document.addEventListener('click', e => {
+  const tab = e.target.closest('.tabs button');
+  if (tab) { showView(tab.dataset.v); return; }
+  const nx = e.target.closest('.next-part button');
+  if (nx) { showView(nx.dataset.v); return; }
+  const a = e.target.closest('a[href^="#"]');
+  if (a) {
+    e.preventDefault();
+    const id = a.getAttribute('href').slice(1), el = document.getElementById(id);
+    const view = el && el.closest('.view');
+    if (view) showView(view.dataset.view, id);
+  }
+});
+// "next part" buttons
+document.querySelectorAll('.view').forEach(el => {
+  const i = VIEWS.findIndex(([v]) => v === el.dataset.view);
+  if (i < VIEWS.length - 1) {
+    const [v, l] = VIEWS[i + 1];
+    el.insertAdjacentHTML('beforeend', `<div class="next-part"><button type="button" class="primary" data-v="${v}">Next: ${l}</button></div>`);
+  }
+});
+let startView = 'basics';
+try { const sv = localStorage.getItem('ambition-view'); if (VIEWS.some(([v]) => v === sv)) startView = sv; } catch (e) {}
+showView(startView);
+document.getElementById('btn-retake').addEventListener('click', () => showView('quiz'));
+
+renderPage();
+</script>
+</body>
+</html>
