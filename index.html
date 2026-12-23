@@ -285,6 +285,40 @@ html { scroll-padding-top: 70px; }
 .yourbands { display: grid; gap: 10px; margin-top: 8px; }
 .yourbands .band { grid-template-columns: minmax(0,1fr); }
 .yourbands h5 { margin: 0 0 2px; font-size: 15px; }
+
+/* side menu */
+.view { display: block !important; }
+.part { display: none; }
+.content section { display: none; margin-top: 8px; }
+.content section.on { display: block; }
+.menu-toggle {
+  display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; min-height: 56px;
+  padding: 10px 14px; border-radius: 14px; background: var(--surface-1); touch-action: manipulation;
+}
+.menu-toggle small { display: block; font-size: 12px; font-weight: 500; color: var(--text-secondary); }
+.menu-toggle b { font-size: 16px; }
+.mt-icon { font-size: 22px; color: var(--accent); }
+.mt-caret { margin-left: auto; color: var(--text-secondary); }
+.menu-list { display: none; margin-top: 8px; background: var(--surface-1); border: 1px solid var(--border); border-radius: 14px; padding: 6px 8px 12px; }
+.side.open .menu-list { display: block; }
+.side h5, .menu-bottom h5 { margin: 14px 8px 4px; font-size: 12px; font-weight: 700; color: var(--text-secondary); }
+.mi {
+  display: block; width: 100%; text-align: left; border: 0; background: none; font-weight: 500;
+  padding: 10px 10px; min-height: 44px; border-radius: 8px; font-size: 15px; touch-action: manipulation;
+}
+.mi:hover { background: var(--surface-2); }
+.mi.active { background: var(--zone); color: var(--accent); font-weight: 700; }
+.menu-bottom { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--border); }
+.menu-bottom h4 { margin: 0 0 4px; }
+.pn { display: flex; justify-content: space-between; gap: 10px; margin-top: 36px; flex-wrap: wrap; }
+.pn button { font-size: 14px; padding: 10px 14px; min-height: 44px; max-width: 100%; touch-action: manipulation; }
+@media (min-width: 1000px) {
+  main { max-width: 1200px; display: grid; grid-template-columns: 250px minmax(0,1fr); gap: 36px; align-items: start; }
+  .side { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; }
+  .menu-toggle { display: none; }
+  .menu-list { display: block; margin-top: 0; }
+  .menu-bottom { display: none; }
+}
 footer { text-align: center; color: var(--text-secondary); font-size: 13px; padding: 30px 20px 50px; }
 </style>
 </head>
@@ -299,7 +333,11 @@ footer { text-align: center; color: var(--text-secondary); font-size: 13px; padd
 
 
 <main>
-<nav class="tabs" id="tabs-top" aria-label="Page parts"></nav>
+<aside class="side" id="side" aria-label="Sections">
+  <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="menu-list"><span class="mt-icon">&#9776;</span><span><small>Section</small><b id="menu-current"></b></span><span class="mt-caret">&#9662;</span></button>
+  <nav class="menu-list" id="menu-list"></nav>
+</aside>
+<div class="content" id="content">
 <div class="view" id="view-basics" data-view="basics">
 <div class="part" id="part-basics"><span>Understanding ambition</span></div>
 <section id="what">
@@ -420,7 +458,7 @@ footer { text-align: center; color: var(--text-secondary); font-size: 13px; padd
     <p class="what">How much your goals point at getting better: building skill, learning, doing quality work and growing as a person. You measure yourself against your past self, not against other people.</p>
     <div class="bands" data-f="mastery"></div>
     <div class="raise"><strong>How to raise your Mastery</strong><ul><li>Practice deliberately: spend most of your time on the part that is just beyond your skill, not the parts you already do well.</li><li>Keep a short practice log of what you worked on and what to try next time.</li><li>Get feedback from a teacher, a mentor or a community a step ahead of you.</li><li>Study masters: copy their work to learn it, take it apart, then make your own version.</li><li>Keep old work and compare it with new work every few months to see your growth.</li><li>Finish and polish, not just start. The final 20% is where a lot of skill gets built. See <a href="#finishing">Finishing and polishing</a>.</li></ul></div>
-    <p class="research">Research link: Mastery belongs with the intrinsic goals that are tied to higher wellbeing (Martela and colleagues, 2019). See <a href="#part-mastery">Mastery in depth</a>.</p>
+    <p class="research">Research link: Mastery belongs with the intrinsic goals that are tied to higher wellbeing (Martela and colleagues, 2019). See <a href="#mastery-vs-status">Mastery in depth</a>.</p>
   </div>
 
   <div class="card facet" id="facet-contribution" style="--c: var(--s4)">
@@ -694,7 +732,8 @@ footer { text-align: center; color: var(--text-secondary); font-size: 13px; padd
 </section>
 
 </div>
-<nav class="tabs bottom" aria-label="Page parts, bottom"></nav>
+<nav class="menu-bottom" id="menu-bottom" aria-label="All sections"></nav>
+</div>
 </main>
 <footer>Made December 2026. For reflection, not diagnosis.</footer>
 <div class="tooltip" id="tooltip"></div>
@@ -1194,50 +1233,57 @@ ORDER.forEach(k => {
 })();
 
 
-// ---------- tabs (no scrolling needed) ----------
-const VIEWS = [['basics', 'Basics'], ['facets', 'Facets'], ['mastery', 'Mastery'], ['quiz', 'Quiz'], ['archetypes', 'Archetypes'], ['sources', 'Sources']];
-const tabBars = [...document.querySelectorAll('.tabs')];
-tabBars.forEach(bar => {
-  bar.innerHTML = VIEWS.map(([v, l]) => `<button type="button" role="tab" data-v="${v}">${l}</button>`).join('');
-  bar.setAttribute('role', 'tablist');
+
+// ---------- side menu: each option opens one section (no scrolling needed) ----------
+const MENU = [
+  ['Understanding ambition', [['what', 'What ambition is'], ['forms', 'Forms of ambition'], ['evidence', 'What the evidence says']]],
+  ['The five facets', [['facets', 'Drive, Status, Mastery, Contribution, Balance']]],
+  ['Mastery in depth', [['mastery-vs-status', 'Mastery vs. status'], ['mastery-deep', 'How mastery motivation works'], ['people', 'People driven by mastery'], ['finishing-sec', 'Finishing and polishing']]],
+  ['Quiz and archetypes', [['quiz', 'Take the quiz'], ['archetypes', 'All nine archetypes']]],
+  ['More', [['sources', 'Sources']]],
+];
+const ORDERED = MENU.flatMap(([, items]) => items);
+const labelOf = id => (ORDERED.find(([i]) => i === id) || [, ''])[1];
+const menuHTML = MENU.map(([g, items]) => `<h5>${g}</h5>` + items.map(([id, l]) => `<button type="button" class="mi" data-s="${id}">${l}</button>`).join('')).join('');
+document.getElementById('menu-list').innerHTML = menuHTML;
+document.getElementById('menu-bottom').innerHTML = '<h4>All sections</h4>' + menuHTML;
+const toggle = document.getElementById('menu-toggle'), side = document.getElementById('side');
+function setMenu(open) { side.classList.toggle('open', open); toggle.setAttribute('aria-expanded', open); }
+toggle.addEventListener('click', () => setMenu(!side.classList.contains('open')));
+// add prev/next to each section
+ORDERED.forEach(([id], i) => {
+  const sec = document.getElementById(id);
+  const prev = ORDERED[i - 1], next = ORDERED[i + 1];
+  sec.insertAdjacentHTML('beforeend', `<div class="pn">${prev ? `<button type="button" data-s="${prev[0]}">&#8592; ${prev[1]}</button>` : '<span></span>'}${next ? `<button type="button" class="primary" data-s="${next[0]}">${next[1]} &#8594;</button>` : ''}</div>`);
 });
 function toTop() {
-  try { document.getElementById('tabs-top').scrollIntoView({ block: 'start' }); } catch (e) {}
+  try { document.getElementById('side').scrollIntoView({ block: 'start' }); } catch (e) {}
   try { window.scrollTo(0, 0); } catch (e) {}
 }
-function showView(v, target) {
-  document.querySelectorAll('.view').forEach(el => el.classList.toggle('on', el.dataset.view === v));
-  tabBars.forEach(bar => bar.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.v === v)));
-  try { localStorage.setItem('ambition-view', v); } catch (e) {}
-  const el = target && document.getElementById(target);
-  if (el && el.closest('.view')) { try { el.scrollIntoView({ block: 'start' }); } catch (e) {} }
-  else toTop();
+function showSection(id, target) {
+  ORDERED.forEach(([i]) => document.getElementById(i).classList.toggle('on', i === id));
+  document.querySelectorAll('.mi').forEach(b => b.classList.toggle('active', b.dataset.s === id));
+  document.getElementById('menu-current').textContent = labelOf(id);
+  setMenu(false);
+  try { localStorage.setItem('ambition-section', id); } catch (e) {}
+  const el = target && target !== id && document.getElementById(target);
+  if (el) { try { el.scrollIntoView({ block: 'start' }); } catch (e) {} } else toTop();
 }
 document.addEventListener('click', e => {
-  const tab = e.target.closest('.tabs button');
-  if (tab) { showView(tab.dataset.v); return; }
-  const nx = e.target.closest('.next-part button');
-  if (nx) { showView(nx.dataset.v); return; }
+  const b = e.target.closest('button[data-s]');
+  if (b) { showSection(b.dataset.s); return; }
   const a = e.target.closest('a[href^="#"]');
   if (a) {
     e.preventDefault();
     const id = a.getAttribute('href').slice(1), el = document.getElementById(id);
-    const view = el && el.closest('.view');
-    if (view) showView(view.dataset.view, id);
+    const sec = el && (ORDERED.some(([i]) => i === id) ? el : el.closest('section'));
+    if (sec) showSection(sec.id, id);
   }
 });
-// "next part" buttons
-document.querySelectorAll('.view').forEach(el => {
-  const i = VIEWS.findIndex(([v]) => v === el.dataset.view);
-  if (i < VIEWS.length - 1) {
-    const [v, l] = VIEWS[i + 1];
-    el.insertAdjacentHTML('beforeend', `<div class="next-part"><button type="button" class="primary" data-v="${v}">Next: ${l}</button></div>`);
-  }
-});
-let startView = 'basics';
-try { const sv = localStorage.getItem('ambition-view'); if (VIEWS.some(([v]) => v === sv)) startView = sv; } catch (e) {}
-showView(startView);
-document.getElementById('btn-retake').addEventListener('click', () => showView('quiz'));
+let startSec = 'what';
+try { const v = localStorage.getItem('ambition-section'); if (ORDERED.some(([i]) => i === v)) startSec = v; } catch (e) {}
+showSection(startSec);
+document.getElementById('btn-retake').addEventListener('click', () => showSection('quiz'));
 
 renderPage();
 </script>
